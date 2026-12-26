@@ -292,6 +292,10 @@ def cmd_compose_restart(args):
         console.print(f"[red]❌ Compose file not found: {compose_file}[/]")
         return
     
+    # Load compose file
+    with open(compose_file) as f:
+        compose_config = yaml.safe_load(f) or {}
+
     # Create orchestrator
     orchestrator = Orchestrator()
     

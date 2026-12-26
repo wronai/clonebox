@@ -5,6 +5,7 @@ Miscellaneous commands for CloneBox CLI.
 
 import json
 import secrets
+import shutil
 import string
 from datetime import datetime
 from pathlib import Path
@@ -147,7 +148,7 @@ def cmd_detect(args):
         import yaml
         console.print(yaml.dump(sys_info, default_flow_style=False, allow_unicode=True))
     else:
-        format_detection_output(sys_info, console)
+        format_detection_output(sys_info, console, verbose=getattr(args, "verbose", False))
     
     # Save to file if requested
     if args.output:
@@ -167,7 +168,7 @@ def cmd_detect(args):
         console.print(f"\n[green]✅ Detection results saved to: {output_path}[/]")
 
 
-def format_detection_output(sys_info, console):
+def format_detection_output(sys_info, console, verbose: bool = False):
     """Format system detection output for display."""
     from rich.table import Table
     from rich.panel import Panel
@@ -201,7 +202,7 @@ def format_detection_output(sys_info, console):
         
         if packages.get("apt"):
             console.print(f"  APT: {len(packages['apt'])} packages")
-            if args.verbose:
+            if verbose:
                 for pkg in packages["apt"][:10]:
                     console.print(f"    • {pkg}")
                 if len(packages["apt"]) > 10:
@@ -209,7 +210,7 @@ def format_detection_output(sys_info, console):
         
         if packages.get("snap"):
             console.print(f"  Snap: {len(packages['snap'])} packages")
-            if args.verbose:
+            if verbose:
                 for pkg in packages["snap"][:10]:
                     console.print(f"    • {pkg}")
                 if len(packages["snap"]) > 10:
@@ -220,7 +221,7 @@ def format_detection_output(sys_info, console):
         services = sys_info["services"]
         console.print(f"\n[bold]⚙️  Running Services: {len(services)}[/]")
         
-        if args.verbose:
+        if verbose:
             for service in services[:10]:
                 status = "🟢" if service.get("enabled") else "🔴"
                 console.print(f"  {status} {service['name']}")
