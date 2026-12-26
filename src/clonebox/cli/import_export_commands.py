@@ -4,6 +4,8 @@ Import/Export commands for CloneBox CLI.
 """
 
 import os
+import subprocess
+import tempfile
 from pathlib import Path
 from typing import Optional
 

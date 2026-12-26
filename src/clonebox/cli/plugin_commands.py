@@ -9,7 +9,7 @@ from pathlib import Path
 from rich.table import Table
 
 from clonebox.plugins import get_plugin_manager, PluginHook, PluginContext
-from clonebox.cli.utils import console
+from clonebox.cli.utils import console, custom_style
 
 
 def cmd_plugin_list(args):
