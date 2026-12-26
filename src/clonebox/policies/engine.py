@@ -33,7 +33,7 @@ class PolicyEngine:
         try:
             raw = yaml.safe_load(path.read_text())
         except Exception as e:
-            raise PolicyValidationError(f"Failed to read policy file {path}: {e}")
+            raise PolicyValidationError(f"Failed to read policy file {path}: {e}") from e
 
         if not isinstance(raw, dict):
             raise PolicyValidationError("Policy file must be a YAML mapping")
@@ -41,7 +41,7 @@ class PolicyEngine:
         try:
             policy = PolicyFile.model_validate(raw)
         except Exception as e:
-            raise PolicyValidationError(str(e))
+            raise PolicyValidationError(str(e)) from e
 
         return cls(policy=policy, source=path)
 
