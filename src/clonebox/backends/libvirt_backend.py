@@ -38,7 +38,7 @@ class LibvirtBackend(HypervisorBackend):
         try:
             self._conn = libvirt.open(self.uri)
         except libvirt.libvirtError as e:
-            raise ConnectionError(f"Failed to connect to libvirt at {self.uri}: {e}")
+            raise ConnectionError(f"Failed to connect to libvirt at {self.uri}: {e}") from e
 
     def disconnect(self) -> None:
         """Close connection."""

@@ -102,7 +102,7 @@ class SelectiveVMCloner:
                     f"2. Check permissions: groups | grep libvirt\n"
                     f"3. For user session: virsh --connect qemu:///session list\n"
                     f"4. For system session: sudo virsh --connect qemu:///system list"
-                )
+                ) from e
         else:
             raise ImportError("libvirt-python is required. Install with: pip install libvirt-python")
 

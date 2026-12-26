@@ -113,10 +113,10 @@ class VaultSecretsProvider(SecretsProvider):
                 import hvac
 
                 self._client = hvac.Client(url=self.addr, token=self.token)
-            except ImportError:
+            except ImportError as exc:
                 raise RuntimeError(
                     "hvac package required for Vault support: pip install hvac"
-                )
+                ) from exc
         return self._client
 
     def get_secret(self, key: str) -> Optional[SecretValue]:

@@ -72,7 +72,7 @@ class SnapshotManager:
         try:
             snap = domain.snapshotCreateXML(snapshot_xml, flags)
         except libvirt.libvirtError as e:
-            raise RuntimeError(f"Failed to create snapshot: {e}")
+            raise RuntimeError(f"Failed to create snapshot: {e}") from e
 
         # Build snapshot object
         snapshot = Snapshot(
@@ -116,15 +116,15 @@ class SnapshotManager:
 
         try:
             snap = domain.snapshotLookupByName(name)
-        except libvirt.libvirtError:
-            raise RuntimeError(f"Snapshot '{name}' not found for VM '{vm_name}'")
+        except libvirt.libvirtError as e:
+            raise RuntimeError(f"Snapshot '{name}' not found for VM '{vm_name}'") from e
 
         # Revert to snapshot
         flags = libvirt.VIR_DOMAIN_SNAPSHOT_REVERT_FORCE if force else 0
         try:
             domain.revertToSnapshot(snap, flags)
         except libvirt.libvirtError as e:
-            raise RuntimeError(f"Failed to restore snapshot: {e}")
+            raise RuntimeError(f"Failed to restore snapshot: {e}") from e
 
         return True
 
@@ -145,8 +145,8 @@ class SnapshotManager:
 
         try:
             snap = domain.snapshotLookupByName(name)
-        except libvirt.libvirtError:
-            raise RuntimeError(f"Snapshot '{name}' not found for VM '{vm_name}'")
+        except libvirt.libvirtError as e:
+            raise RuntimeError(f"Snapshot '{name}' not found for VM '{vm_name}'") from e
 
         flags = 0
         if delete_children:
@@ -155,7 +155,7 @@ class SnapshotManager:
         try:
             snap.delete(flags)
         except libvirt.libvirtError as e:
-            raise RuntimeError(f"Failed to delete snapshot: {e}")
+            raise RuntimeError(f"Failed to delete snapshot: {e}") from e
 
         # Remove metadata
         self._delete_snapshot_metadata(vm_name, name)
